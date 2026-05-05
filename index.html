@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FundMap.ie — Dublin Startup Funding Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface2: #F2F1EE;
+    --border: #E5E3DD;
+    --border2: #D4D1C8;
+    --text: #1A1916;
+    --text2: #4A4843;
+    --text3: #9B9890;
+    --accent: #1A1916;
+    --green: #1A6B3C;
+    --green-bg: #EBF5EF;
+    --amber: #92510A;
+    --amber-bg: #FEF3E2;
+    --blue: #1A3A6B;
+    --blue-bg: #EBF0F8;
+    --red: #8B1A1A;
+    --red-bg: #F8EBEB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Geist', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 15px;
+  }
+
+  /* ── DISCLAIMER BANNER ── */
+  .disclaimer-banner {
+    background: #FEF3E2;
+    border-bottom: 1px solid #F6D394;
+    padding: 0.6rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .disclaimer-banner p {
+    font-size: 12px;
+    color: #92510A;
+    line-height: 1.5;
+  }
+  .disclaimer-banner strong { color: #6B3A07; }
+  .dismiss-btn {
+    background: none;
+    border: 1px solid #F6D394;
+    border-radius: 4px;
+    padding: 0.25rem 0.75rem;
+    font-size: 11px;
+    color: #92510A;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+  .dismiss-btn:hover { background: #FDE8C0; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--text);
+    color: white;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: white;
+    text-decoration: none;
+  }
+
+  .logo span { color: #9B9890; }
+
+  nav { display: flex; gap: 2rem; }
+  nav a {
+    color: #9B9890;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: white; }
+
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #9B9890;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--text2);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 52ch;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-val {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-stat-lbl {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-right: 0.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    border: 1px solid var(--border2);
+    background: transparent;
+    font-family: 'Geist', sans-serif;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover { background: var(--surface); border-color: var(--text); color: var(--text); }
+  .filter-btn.active { background: var(--text); color: white; border-color: var(--text); }
+
+  /* ── MAIN GRID ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* ── INVESTOR CARDS ── */
+  .section-heading {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .investor-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .investor-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+
+  .investor-card:hover { background: var(--surface2); }
+  .investor-card.expanded { background: var(--surface2); }
+
+  .card-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem; }
+
+  .investor-initial {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--text);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .investor-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .investor-type {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+
+  .tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .tag-stage { background: var(--blue-bg); color: var(--blue); }
+  .tag-sector { background: var(--green-bg); color: var(--green); }
+  .tag-cheque { background: var(--amber-bg); color: var(--amber); }
+  .tag-active { background: #ECFDF5; color: #065F46; }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .card-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .card-stat-val {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .card-stat-lbl {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .card-expand { display: none; padding-top: 1rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+  .investor-card.expanded .card-expand { display: block; }
+
+  .portfolio-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .portfolio-tag {
+    padding: 0.2rem 0.6rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .key-people {
+    margin-top: 1rem;
+  }
+
+  .person-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .person-row:last-child { border-bottom: none; }
+
+  .person-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--text);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .person-name { font-size: 13px; font-weight: 500; }
+  .person-role { font-size: 11px; color: var(--text3); }
+
+  .expand-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .sidebar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .sidebar-head {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── RECENT ROUNDS ── */
+  .round-item {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    align-items: start;
+  }
+
+  .round-item:last-child { border-bottom: none; }
+  .round-company { font-size: 14px; font-weight: 600; margin-bottom: 0.2rem; }
+  .round-detail { font-size: 12px; color: var(--text3); }
+  .round-amount { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; text-align: right; }
+  .round-stage { font-size: 11px; color: var(--text3); text-align: right; }
+
+  /* ── STAGE BREAKDOWN ── */
+  .stage-row {
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stage-row:last-child { border-bottom: none; }
+  .stage-label { font-size: 13px; min-width: 80px; }
+  .stage-bar-wrap { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .stage-bar { height: 100%; background: var(--text); border-radius: 2px; transition: width 0.8s ease; }
+  .stage-range { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); white-space: nowrap; }
+
+  /* ── ECOSYSTEM NUMBERS ── */
+  .eco-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .eco-cell {
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .eco-val {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .eco-lbl {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+  }
+
+  .footer-left { font-size: 13px; color: var(--text3); }
+  .footer-left strong { color: var(--text); }
+  .footer-left a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border2); }
+  .footer-right { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); letter-spacing: 0.04em; }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    background: var(--surface);
+    font-family: 'Geist', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-input:focus { border-color: var(--text); }
+  .search-input::placeholder { color: var(--text3); }
+
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 14px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .investor-card {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .investor-card:nth-child(1) { animation-delay: 0.05s; }
+  .investor-card:nth-child(2) { animation-delay: 0.10s; }
+  .investor-card:nth-child(3) { animation-delay: 0.15s; }
+  .investor-card:nth-child(4) { animation-delay: 0.20s; }
+  .investor-card:nth-child(5) { animation-delay: 0.25s; }
+  .investor-card:nth-child(6) { animation-delay: 0.30s; }
+  .investor-card:nth-child(7) { animation-delay: 0.35s; }
+  .investor-card:nth-child(8) { animation-delay: 0.40s; }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">FUND<span>MAP</span>.IE</a>
+  <nav>
+    <a href="#investors">Investors</a>
+    <a href="#rounds">Recent Rounds</a>
+    <a href="#stages">Stage Guide</a>
+  </nav>
+  <span class="header-tag">DUBLIN · 2026</span>
+</header>
+
+<!-- DISCLAIMER BANNER -->
+<div class="disclaimer-banner" id="disclaimerBanner">
+  <p><strong>⚠ Community resource — not financial advice.</strong> Data is sourced from public records, press releases, Crunchbase, and Dealroom. Cheque sizes and fund details are approximate ranges based on publicly available information and may not reflect current activity. Investor and fund names are included for informational purposes only. FundMap.ie is an independent community project with no affiliation to any fund or person listed. Always verify details directly with investors before making any decisions. Found an error? <a href="mailto:hello@coinra.io" style="color:#6B3A07;">Let us know</a> and we'll fix it promptly.</p>
+  <button class="dismiss-btn" onclick="document.getElementById('disclaimerBanner').style.display='none'">Got it ✕</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">The open funding intelligence layer for Dublin startups</p>
+  <h1>Who's writing<br><em>the cheques</em><br>in Dublin.</h1>
+  <p class="hero-sub">Every active investor. Every fund size. Every typical cheque. The data every Dublin founder needs — in one place, for free.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-val">15+</div>
+      <div class="hero-stat-lbl">ACTIVE FUNDS</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">€100K–€10M</div>
+      <div class="hero-stat-lbl">CHEQUE RANGE</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">6</div>
+      <div class="hero-stat-lbl">UNICORNS BACKED</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">Free</div>
+      <div class="hero-stat-lbl">ALWAYS</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="investors">
+  <span class="filter-label">FILTER —</span>
+  <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCards('pre-seed', this)">Pre-Seed</button>
+  <button class="filter-btn" onclick="filterCards('seed', this)">Seed</button>
+  <button class="filter-btn" onclick="filterCards('series-a', this)">Series A+</button>
+  <button class="filter-btn" onclick="filterCards('fintech', this)">Fintech</button>
+  <button class="filter-btn" onclick="filterCards('deep-tech', this)">Deep Tech</button>
+  <button class="filter-btn" onclick="filterCards('life-sciences', this)">Life Sciences</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT: INVESTORS -->
+  <div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search investors, sectors, portfolio companies..." oninput="searchCards(this.value)">
+    </div>
+
+    <div class="section-heading">ACTIVE DUBLIN INVESTORS — CLICK TO EXPAND</div>
+
+    <div class="investor-grid" id="investorGrid">
+
+      <!-- FRONTLINE VENTURES -->
+      <div class="investor-card" data-stage="pre-seed seed" data-sector="fintech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">F</div>
+            <div>
+              <div class="investor-name">Frontline Ventures</div>
+              <div class="investor-type">VENTURE CAPITAL · DUBLIN + LONDON + SF</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Pre-Seed · Seed</span>
+            <span class="tag tag-sector">B2B Software · Fintech · AI</span>
+            <span class="tag tag-cheque">€250K–€2M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">The go-to VC for globally ambitious B2B companies on both sides of the Atlantic. Transatlantic thesis — back European founders targeting US, and US founders entering Europe. 75% seed-to-Series A graduation rate vs 15% European average.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">150+</span><span class="card-stat-lbl">INVESTMENTS</span></div>
+            <div class="card-stat"><span class="card-stat-val">6</span><span class="card-stat-lbl">UNICORNS</span></div>
+            <div class="card-stat"><span class="card-stat-val">3 weeks</span><span class="card-stat-lbl">AVG TO TERM SHEET</span></div>
+          </div>
+          <div class="card-expand">
+            <p style="font-size:13px;color:var(--text2);margin-bottom:1rem;">Founded 2012. Dual fund strategy: <strong>Frontline Seed</strong> backs European B2B at pre-seed/seed. <strong>Frontline Growth</strong> supports US companies expanding to Europe at Series B–D. Sector agnostic across B2B software. Navan IPO (Oct 2025, $5B+ valuation) was their first portfolio IPO.</p>
+            <div class="key-people">
+              <div class="section-heading" style="margin-bottom:0.75rem;">KEY PEOPLE</div>
+              <div class="person-row"><div class="person-avatar">SG</div><div><div class="person-name">Shay Garvey</div><div class="person-role">Founding Partner</div></div></div>
+              <div class="person-row"><div class="person-avatar">WH</div><div><div class="person-name">Will Prendergast</div><div class="person-role">Partner — Seed</div></div></div>
+              <div class="person-row"><div class="person-avatar">DS</div><div><div class="person-name">Dylan Scully</div><div class="person-role">Partner — Seed · scullydy@tcd.ie</div></div></div>
+            </div>
+            <div style="margin-top:1rem;">
+              <div class="section-heading" style="margin-bottom:0.75rem;">NOTABLE PORTFOLIO</div>
+              <div class="portfolio-list">
+                <span class="portfolio-tag">Navan (IPO $5B)</span>
+                <span class="portfolio-tag">Seapoint</span>
+                <span class="portfolio-tag">Kota</span>
+                <span class="portfolio-tag">Vanta</span>
+                <span class="portfolio-tag">LangChain</span>
+                <span class="portfolio-tag">Lattice</span>
+                <span class="portfolio-tag">Loader</span>
+                <span class="portfolio-tag">Tucuvi</span>
+              </div>
+            </div>
+            <div style="margin-top:1rem;padding:0.75rem;background:var(--amber-bg);border-radius:4px;font-size:12px;color:var(--amber);">
+              ✦ Warm intro preferred. Pitch angle: Show transatlantic ambition + design partner letters + activation curves. Average 3 weeks to term sheet — record is 3 days.
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- ELKSTONE -->
+      <div class="investor-card" data-stage="pre-seed seed series-a" data-sector="fintech deep-tech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">E</div>
+            <div>
+              <div class="investor-name">Elkstone</div>
+              <div class="investor-type">VENTURE CAPITAL · DUBLIN + UAE</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Pre-Seed · Seed · Series A</span>
+            <span class="tag tag-sector">Fintech · HealthTech · Vertical SaaS</span>
+            <span class="tag tag-cheque">€250K–€5M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">Ireland's largest early-stage fund at €100M. Invest across venture, real estate, and wealth. 82 companies backed over 12 years. Made 8 investments in 2025, 2 already in 2026. 14 portfolio exits including Thirty Madison ($500M, Sep 2025).</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">€100M</span><span class="card-stat-lbl">FUND SIZE</span></div>
+            <div class="card-stat"><span class="card-stat-val">82</span><span class="card-stat-lbl">PORTFOLIO COS</span></div>
+            <div class="card-stat"><span class="card-stat-val">14</span><span class="card-stat-lbl">EXITS</span></div>
+          </div>
+          <div class="card-expand">
+            <p style="font-size:13px;color:var(--text2);margin-bottom:1rem;">50-person team. 12 Partners, 2 Venture Partners, 13 Principals. Offices in Dublin and UAE. Co-invest frequently with Enterprise Ireland, Act VC, and Atlantic Bridge. Strong fintech, healthtech, and vertical SaaS portfolio.</p>
+            <div style="margin-top:1rem;">
+              <div class="section-heading" style="margin-bottom:0.75rem;">NOTABLE PORTFOLIO</div>
+              <div class="portfolio-list">
+                <span class="portfolio-tag">Equal1 (€51M)</span>
+                <span class="portfolio-tag">HANetf</span>
+                <span class="portfolio-tag">Jamango</span>
+                <span class="portfolio-tag">Wellola</span>
+                <span class="portfolio-tag">Numra</span>
+                <span class="portfolio-tag">Cytidel</span>
+                <span class="portfolio-tag">TrialView</span>
+                <span class="portfolio-tag">Trustworks</span>
+                <span class="portfolio-tag">Lative</span>
+              </div>
+            </div>
+            <div style="margin-top:1rem;padding:0.75rem;background:var(--amber-bg);border-radius:4px;font-size:12px;color:var(--amber);">
+              ✦ Leads and co-leads seed and A. Active co-investment model. Show capital efficiency and a crisp plan to hit A-readiness in 12 months.
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- ACT VENTURE CAPITAL -->
+      <div class="investor-card" data-stage="pre-seed seed series-a" data-sector="fintech deep-tech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">A</div>
+            <div>
+              <div class="investor-name">Act Venture Capital</div>
+              <div class="investor-type">VENTURE CAPITAL · DUBLIN</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Pre-Seed → Series B</span>
+            <span class="tag tag-sector">HealthTech · Fintech · AI</span>
+            <span class="tag tag-cheque">€100K–€10M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">Generalist VC with one of the strongest records in Irish software and tech-enabled services. Nearly 170 companies backed. Widest cheque range in Dublin — from €100K pre-seed to €10M at Series B. NDRC programme anchor investor.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">170+</span><span class="card-stat-lbl">COMPANIES BACKED</span></div>
+            <div class="card-stat"><span class="card-stat-val">€100K–€10M</span><span class="card-stat-lbl">CHEQUE RANGE</span></div>
+            <div class="card-stat"><span class="card-stat-val">Pre→B</span><span class="card-stat-lbl">FULL STAGE RANGE</span></div>
+          </div>
+          <div class="card-expand">
+            <p style="font-size:13px;color:var(--text2);margin-bottom:1rem;">One of Ireland's most active and established VCs. Co-invest anchor in NDRC. Strong in health tech, fintech, AI. Backed GridBeyond, Conjura, Spectrum Life, Lative. Excellent follow-on support.</p>
+            <div style="margin-top:1rem;">
+              <div class="section-heading" style="margin-bottom:0.75rem;">NOTABLE PORTFOLIO</div>
+              <div class="portfolio-list">
+                <span class="portfolio-tag">GridBeyond</span>
+                <span class="portfolio-tag">Conjura</span>
+                <span class="portfolio-tag">Spectrum Life</span>
+                <span class="portfolio-tag">Lative</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- DELTA PARTNERS -->
+      <div class="investor-card" data-stage="seed" data-sector="fintech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">D</div>
+            <div>
+              <div class="investor-name">Delta Partners</div>
+              <div class="investor-type">VENTURE CAPITAL · DUBLIN · EST. 1994</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Seed</span>
+            <span class="tag tag-sector">Fintech · eCommerce · AI</span>
+            <span class="tag tag-cheque">$250K–$5M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">One of Ireland's most established seed-stage VCs. Founded 1994, deeply embedded in the Irish ecosystem. 78 portfolio companies across Ireland, UK, and US. Strong co-invest relationship with Enterprise Ireland. Andreea Wade recently named Partner and AI Advisor.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">78</span><span class="card-stat-lbl">PORTFOLIO COS</span></div>
+            <div class="card-stat"><span class="card-stat-val">2 IPOs</span><span class="card-stat-lbl">EXITS</span></div>
+            <div class="card-stat"><span class="card-stat-val">26</span><span class="card-stat-lbl">ACQUISITIONS</span></div>
+          </div>
+          <div class="card-expand">
+            <div class="key-people">
+              <div class="section-heading" style="margin-bottom:0.75rem;">KEY PEOPLE</div>
+              <div class="person-row"><div class="person-avatar">AW</div><div><div class="person-name">Andreea Wade</div><div class="person-role">Partner & AI Advisor (joined Nov 2024)</div></div></div>
+            </div>
+            <div style="margin-top:1rem;">
+              <div class="section-heading" style="margin-bottom:0.75rem;">NOTABLE PORTFOLIO</div>
+              <div class="portfolio-list">
+                <span class="portfolio-tag">GoContractor</span>
+                <span class="portfolio-tag">Jamango</span>
+                <span class="portfolio-tag">NoFrixion</span>
+                <span class="portfolio-tag">Eppione</span>
+                <span class="portfolio-tag">Recruitroo</span>
+                <span class="portfolio-tag">Tailr</span>
+                <span class="portfolio-tag">Kayna (w/ MiddleGame)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- FURTHR VC -->
+      <div class="investor-card" data-stage="seed" data-sector="fintech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">Fr</div>
+            <div>
+              <div class="investor-name">Furthr VC</div>
+              <div class="investor-type">VENTURE CAPITAL · DUBLIN · €70M FUND</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Seed</span>
+            <span class="tag tag-sector">Fintech · HealthTech · Privacy · eCommerce</span>
+            <span class="tag tag-cheque">€500K–€3M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">€70M fund (first close 2022) with Bank of Ireland and Enterprise Ireland as cornerstone LPs. Targeting ~30 startups. Leads and co-leads seed rounds. Deep Ireland network, strong company-building support at formative stages. Pragmatic on valuation.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">€70M</span><span class="card-stat-lbl">FUND SIZE</span></div>
+            <div class="card-stat"><span class="card-stat-val">~30</span><span class="card-stat-lbl">TARGET INVESTMENTS</span></div>
+            <div class="card-stat"><span class="card-stat-val">BOI + EI</span><span class="card-stat-lbl">CORNERSTONE LPs</span></div>
+          </div>
+          <div class="card-expand">
+            <div style="margin-top:0;padding:0.75rem;background:var(--amber-bg);border-radius:4px;font-size:12px;color:var(--amber);">
+              ✦ Pitch angle: Design-partner letters + weekly activation and usage curves. Bank of Ireland relationship opens doors for FS sector companies.
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- MIDDLEGAME VENTURES -->
+      <div class="investor-card" data-stage="seed series-a" data-sector="fintech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">M</div>
+            <div>
+              <div class="investor-name">MiddleGame Ventures</div>
+              <div class="investor-type">VENTURE CAPITAL · DUBLIN · FINTECH SPECIALIST</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Seed · Series A</span>
+            <span class="tag tag-sector">Fintech · Financial Infrastructure</span>
+            <span class="tag tag-cheque">€500K–€5M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">Dedicated fintech VC founded 2016. One of the few Dublin funds with deep financial infrastructure conviction. Backed Kayna (insurtech, €1M pre-seed) alongside Delta Partners. Excellent for stablecoin, payments, and regulated fintech plays.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">2016</span><span class="card-stat-lbl">FOUNDED</span></div>
+            <div class="card-stat"><span class="card-stat-val">Fintech</span><span class="card-stat-lbl">SPECIALIST</span></div>
+          </div>
+          <div class="card-expand">
+            <div style="margin-top:0;padding:0.75rem;background:var(--green-bg);border-radius:4px;font-size:12px;color:var(--green);">
+              ✦ Best Dublin VC for fintech infrastructure plays. Payments, insurance, lending, regulatory tech. Will understand MiCA, EURC, and stablecoin rails without needing education.
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- SURE VALLEY VENTURES -->
+      <div class="investor-card" data-stage="seed series-a" data-sector="deep-tech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">SV</div>
+            <div>
+              <div class="investor-name">Sure Valley Ventures</div>
+              <div class="investor-type">VENTURE CAPITAL · DUBLIN · DEEP TECH</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Seed</span>
+            <span class="tag tag-sector">AI · Cybersecurity · Immersive Tech</span>
+            <span class="tag tag-cheque">€500K–€3M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">Irish software and AI-focused VC. €30M Irish fund (first close 2023), backed by Enterprise Ireland. ~15 target companies. Focused on cybersecurity, generative AI, and immersive tech. Strong for technical founders with deep domain IP.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">€30M</span><span class="card-stat-lbl">FUND SIZE</span></div>
+            <div class="card-stat"><span class="card-stat-val">~15</span><span class="card-stat-lbl">TARGET COS</span></div>
+          </div>
+          <div class="card-expand">
+            <p style="font-size:13px;color:var(--text2);">Enterprise Ireland backed. Strong co-invest with Act VC and Elkstone. Best fit for AI-native or deep tech companies with IP moat.</p>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- ATLANTIC BRIDGE -->
+      <div class="investor-card" data-stage="series-a" data-sector="deep-tech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">AB</div>
+            <div>
+              <div class="investor-name">Atlantic Bridge</div>
+              <div class="investor-type">GROWTH EQUITY · DUBLIN + SILICON VALLEY</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Seed · Series A · Growth</span>
+            <span class="tag tag-sector">Deep Tech · University Spinouts · HealthTech</span>
+            <span class="tag tag-cheque">€2M–€20M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">Growth equity and deep tech specialist. Cross-border model accelerating international growth. 30+ portfolio exits. University Bridge Fund backs TCD and UCD spinouts at seed/Series A. Backed Equal1 (€51M quantum computing round, Jan 2026).</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">30+</span><span class="card-stat-lbl">EXITS</span></div>
+            <div class="card-stat"><span class="card-stat-val">€2M+</span><span class="card-stat-lbl">MIN CHEQUE</span></div>
+          </div>
+          <div class="card-expand">
+            <div style="margin-top:0;">
+              <div class="section-heading" style="margin-bottom:0.75rem;">NOTABLE PORTFOLIO</div>
+              <div class="portfolio-list">
+                <span class="portfolio-tag">Equal1 (€51M)</span>
+                <span class="portfolio-tag">Movidius (acq. Intel)</span>
+                <span class="portfolio-tag">Webroot</span>
+                <span class="portfolio-tag">Luma Vision</span>
+                <span class="portfolio-tag">TerminusDB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- ENTERPRISE IRELAND -->
+      <div class="investor-card" data-stage="pre-seed" data-sector="fintech deep-tech life-sciences" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial" style="background:#1A6B3C;">EI</div>
+            <div>
+              <div class="investor-name">Enterprise Ireland</div>
+              <div class="investor-type">STATE INVESTOR · PRE-SEED + CO-INVEST</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Pre-Seed · Seed</span>
+            <span class="tag tag-sector">All Sectors</span>
+            <span class="tag tag-cheque">€50K–€1.2M direct</span>
+            <span class="tag tag-active">⬤ Always Active</span>
+          </div>
+          <div class="card-desc">Government-backed anchor investor. Pre-Seed Start Fund (€50K or €100K). High Potential Start-Up (HPSU) programme up to ~€1.2M. Cornerstone LP in Furthr VC, Sure Valley, and most major Irish funds. Often the first cheque that catalyses private VC.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">€50K</span><span class="card-stat-lbl">FIRST CHEQUE</span></div>
+            <div class="card-stat"><span class="card-stat-val">€1.2M</span><span class="card-stat-lbl">MAX DIRECT</span></div>
+            <div class="card-stat"><span class="card-stat-val">HPSU</span><span class="card-stat-lbl">KEY PROGRAMME</span></div>
+          </div>
+          <div class="card-expand">
+            <div style="margin-top:0;padding:0.75rem;background:var(--green-bg);border-radius:4px;font-size:12px;color:var(--green);">
+              ✦ Apply for HPSU status before approaching private VCs. EI cheque often catalyses private co-invest. STEP programme available for Stamp 2 visa holders post-graduation.
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- MOTIVE PARTNERS -->
+      <div class="investor-card" data-stage="series-a" data-sector="fintech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial">MP</div>
+            <div>
+              <div class="investor-name">Motive Partners</div>
+              <div class="investor-type">FINTECH PE/VC · LONDON + NYC + DUBLIN</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Growth · Series A+</span>
+            <span class="tag tag-sector">Fintech · Financial Services Technology</span>
+            <span class="tag tag-cheque">€1M–€10M+</span>
+            <span class="tag tag-active">⬤ Active in Dublin 2026</span>
+          </div>
+          <div class="card-desc">Specialist fintech-only investor. Deep conviction in financial services technology across payments, trading, data, and compliance. Actively building Dublin network through Dogpatch Labs. Expressed interest in Irish fintech infrastructure plays in 2026.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">Fintech</span><span class="card-stat-lbl">SPECIALIST</span></div>
+            <div class="card-stat"><span class="card-stat-val">€1M+</span><span class="card-stat-lbl">MIN CHEQUE</span></div>
+          </div>
+          <div class="card-expand">
+            <div style="margin-top:0;padding:0.75rem;background:var(--amber-bg);border-radius:4px;font-size:12px;color:var(--amber);">
+              ✦ Best entry point: Dogpatch Labs events. Warm intro from Dogpatch team significantly increases response rate. Focus pitch on regulated fintech infrastructure and European market opportunity.
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <!-- DOGPATCH LABS / NDRC -->
+      <div class="investor-card" data-stage="pre-seed" data-sector="fintech deep-tech" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial" style="background:#531DAB;">DP</div>
+            <div>
+              <div class="investor-name">Dogpatch Labs + NDRC</div>
+              <div class="investor-type">ACCELERATOR + ECOSYSTEM · DUBLIN DOCKLANDS</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Pre-Seed</span>
+            <span class="tag tag-sector">All Sectors</span>
+            <span class="tag tag-cheque">€100K (NDRC)</span>
+            <span class="tag tag-active">⬤ Active · NDRC closing 2026</span>
+          </div>
+          <div class="card-desc">Ireland's premier tech community hub at CHQ Building. NDRC programme invests €100K via uncapped SAFE with 20% discount. NDRC closing end of 2026 — Enterprise Ireland launching successor. Dogpatch network connects to Act VC, Frontline, Atlantic Bridge, Delta, and Polaris.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">€100K</span><span class="card-stat-lbl">NDRC CHEQUE</span></div>
+            <div class="card-stat"><span class="card-stat-val">20%</span><span class="card-stat-lbl">SAFE DISCOUNT</span></div>
+            <div class="card-stat"><span class="card-stat-val">2026</span><span class="card-stat-lbl">NDRC FINAL YEAR</span></div>
+          </div>
+          <div class="card-expand">
+            <div class="key-people">
+              <div class="section-heading" style="margin-bottom:0.75rem;">KEY PEOPLE</div>
+              <div class="person-row"><div class="person-avatar">PC</div><div><div class="person-name">Patrick Collison</div><div class="person-role">CEO, Dogpatch Labs</div></div></div>
+              <div class="person-row"><div class="person-avatar">MM</div><div><div class="person-name">Mel (Dogpatch)</div><div class="person-role">Community & Partnerships</div></div></div>
+            </div>
+            <div style="margin-top:1rem;padding:0.75rem;background:var(--blue-bg);border-radius:4px;font-size:12px;color:var(--blue);">
+              ✦ NDRC best suited for pre-€500K raises. For €1M+ rounds, use Dogpatch as a network hub rather than a capital source. The community relationship is worth more than the €100K cheque at later stages.
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+    </div><!-- end investor-grid -->
+
+    <!-- LIFE SCIENCES SECTION -->
+    <div class="section-heading" id="stages" style="margin-top:2rem;">LIFE SCIENCES SPECIALISTS</div>
+    <div class="investor-grid">
+      <div class="investor-card" data-stage="seed series-a" data-sector="life-sciences" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial" style="background:#8B1A1A;">Sb</div>
+            <div>
+              <div class="investor-name">Seroba Life Sciences</div>
+              <div class="investor-type">LIFE SCIENCES VC · DUBLIN</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Series A · B · C</span>
+            <span class="tag tag-sector">Biotech · MedDevices · Digital Health</span>
+            <span class="tag tag-cheque">$3M–$10M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">European VC focused exclusively on biotech and medical devices. Supports companies from inception through clinical evaluation and regulatory approvals. Notable: Coave Therapeutics, Deciphex, Shorla Pharma.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">$3M+</span><span class="card-stat-lbl">MIN CHEQUE</span></div>
+            <div class="card-stat"><span class="card-stat-val">Life Sci</span><span class="card-stat-lbl">ONLY SECTOR</span></div>
+          </div>
+          <div class="card-expand">
+            <div class="portfolio-list">
+              <span class="portfolio-tag">Coave Therapeutics</span>
+              <span class="portfolio-tag">Deciphex</span>
+              <span class="portfolio-tag">Shorla Pharma</span>
+            </div>
+          </div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+
+      <div class="investor-card" data-stage="series-a" data-sector="life-sciences" onclick="toggleCard(this)">
+        <div>
+          <div class="card-top">
+            <div class="investor-initial" style="background:#8B1A1A;">FH</div>
+            <div>
+              <div class="investor-name">Fountain Healthcare Partners</div>
+              <div class="investor-type">LIFE SCIENCES VC · DUBLIN</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-stage">Series A · B</span>
+            <span class="tag tag-sector">Biopharma · MedDevices · Diagnostics</span>
+            <span class="tag tag-cheque">$5M–$20M</span>
+            <span class="tag tag-active">⬤ Deploying 2026</span>
+          </div>
+          <div class="card-desc">Irish life sciences specialist focused exclusively on biopharma, medical devices, and diagnostics. Deep clinical and regulatory expertise. Not for software or tech companies.</div>
+          <div class="card-row">
+            <div class="card-stat"><span class="card-stat-val">$5M+</span><span class="card-stat-lbl">MIN CHEQUE</span></div>
+            <div class="card-stat"><span class="card-stat-val">Life Sci</span><span class="card-stat-lbl">ONLY SECTOR</span></div>
+          </div>
+          <div class="card-expand"><p style="font-size:13px;color:var(--text2);">Not suitable for tech/software startups. Exclusively life sciences.</p></div>
+        </div>
+        <div class="expand-toggle">More ↓</div>
+      </div>
+    </div>
+
+  </div><!-- end left column -->
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- ECOSYSTEM NUMBERS -->
+    <div class="sidebar-card">
+      <div class="sidebar-head">DUBLIN ECOSYSTEM · 2026</div>
+      <div class="eco-grid">
+        <div class="eco-cell"><div class="eco-val">15+</div><div class="eco-lbl">ACTIVE FUNDS</div></div>
+        <div class="eco-cell"><div class="eco-val">6</div><div class="eco-lbl">UNICORNS BACKED</div></div>
+        <div class="eco-cell"><div class="eco-val">€100M</div><div class="eco-lbl">LARGEST IRISH FUND</div></div>
+        <div class="eco-cell"><div class="eco-val">€50K</div><div class="eco-lbl">SMALLEST CHEQUE</div></div>
+        <div class="eco-cell"><div class="eco-val">3 wks</div><div class="eco-lbl">FASTEST TERM SHEET</div></div>
+        <div class="eco-cell"><div class="eco-val">75%</div><div class="eco-lbl">FRONTLINE SEED→A</div></div>
+      </div>
+    </div>
+
+    <!-- STAGE GUIDE -->
+    <div class="sidebar-card">
+      <div class="sidebar-head">STAGE GUIDE — TYPICAL CHEQUES</div>
+      <div class="stage-row">
+        <div class="stage-label">Pre-Seed</div>
+        <div class="stage-bar-wrap"><div class="stage-bar" style="width:20%"></div></div>
+        <div class="stage-range">€50K–€500K</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Seed</div>
+        <div class="stage-bar-wrap"><div class="stage-bar" style="width:40%"></div></div>
+        <div class="stage-range">€500K–€3M</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Series A</div>
+        <div class="stage-bar-wrap"><div class="stage-bar" style="width:65%"></div></div>
+        <div class="stage-range">€3M–€10M</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Series B</div>
+        <div class="stage-bar-wrap"><div class="stage-bar" style="width:85%"></div></div>
+        <div class="stage-range">€10M–€30M</div>
+      </div>
+      <div class="stage-row" style="border:none;">
+        <div class="stage-label">Growth</div>
+        <div class="stage-bar-wrap"><div class="stage-bar" style="width:100%"></div></div>
+        <div class="stage-range">€30M+</div>
+      </div>
+    </div>
+
+    <!-- RECENT ROUNDS -->
+    <div class="sidebar-card" id="rounds">
+      <div class="sidebar-head">RECENT DUBLIN ROUNDS · 2025–2026</div>
+
+      <div class="round-item">
+        <div>
+          <div class="round-company">Seapoint</div>
+          <div class="round-detail">Fintech · Frontline + 13books + Tapestry</div>
+        </div>
+        <div>
+          <div class="round-amount">€7.5M</div>
+          <div class="round-stage">Seed · Apr 2026</div>
+        </div>
+      </div>
+
+      <div class="round-item">
+        <div>
+          <div class="round-company">Equal1</div>
+          <div class="round-detail">Quantum · Elkstone + Atlantic Bridge + TNO</div>
+        </div>
+        <div>
+          <div class="round-amount">€51M</div>
+          <div class="round-stage">Series B · Jan 2026</div>
+        </div>
+      </div>
+
+      <div class="round-item">
+        <div>
+          <div class="round-company">Lative</div>
+          <div class="round-detail">Sales SaaS · Act VC + Senovo + Enterprise Ireland</div>
+        </div>
+        <div>
+          <div class="round-amount">$7.5M</div>
+          <div class="round-stage">Series A · Nov 2025</div>
+        </div>
+      </div>
+
+      <div class="round-item">
+        <div>
+          <div class="round-company">TrialView</div>
+          <div class="round-detail">LegalTech · Elkstone</div>
+        </div>
+        <div>
+          <div class="round-amount">$4.1M</div>
+          <div class="round-stage">Seed · Nov 2025</div>
+        </div>
+      </div>
+
+      <div class="round-item">
+        <div>
+          <div class="round-company">Loader</div>
+          <div class="round-detail">Supply Chain · Frontline</div>
+        </div>
+        <div>
+          <div class="round-amount">€3.8M</div>
+          <div class="round-stage">Seed · Dec 2024</div>
+        </div>
+      </div>
+
+      <div class="round-item">
+        <div>
+          <div class="round-company">Jamango</div>
+          <div class="round-detail">Gaming · Elkstone + Delta Partners</div>
+        </div>
+        <div>
+          <div class="round-amount">$2.5M</div>
+          <div class="round-stage">Seed · May 2024</div>
+        </div>
+      </div>
+
+      <div class="round-item" style="border:none;">
+        <div>
+          <div class="round-company">Kayna</div>
+          <div class="round-detail">Insurtech · Delta + MiddleGame Ventures</div>
+        </div>
+        <div>
+          <div class="round-amount">€1M</div>
+          <div class="round-stage">Pre-Seed · Sep 2023</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOUNDER TIPS -->
+    <div class="sidebar-card">
+      <div class="sidebar-head">FOUNDER PLAYBOOK — DUBLIN</div>
+      <div style="padding:1.25rem;display:flex;flex-direction:column;gap:1rem;">
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);padding-top:1px;">01</span>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;"><strong style="color:var(--text);">Fire all intros simultaneously.</strong> Compressed roadshow creates urgency. Drip-feeding over months destroys momentum.</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);padding-top:1px;">02</span>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;"><strong style="color:var(--text);">Speed is the only signal.</strong> Investor follows up in 24–48hrs = genuine interest. Anything slower is almost certainly a no.</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);padding-top:1px;">03</span>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;"><strong style="color:var(--text);">"Come back with traction" = no.</strong> If they were genuinely interested they'd set a specific check-in date and milestones.</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);padding-top:1px;">04</span>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;"><strong style="color:var(--text);">Use a range, not a number.</strong> "We're targeting €1M–€1.5M" not "we're raising €1M". Changing your number mid-process signals a struggling round.</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);padding-top:1px;">05</span>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;"><strong style="color:var(--text);">Enterprise Ireland first.</strong> EI cheque catalyses private VC. Get HPSU status before your roadshow.</p>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    Built by <strong><a href="https://www.linkedin.com/in/murali-krishna-n-b7268544/" target="_blank">Murali Krishna</a></strong> · Free forever · <a href="mailto:hello@coinra.io">Submit a correction</a>
+    <br><span style="font-size:11px;color:var(--text3);margin-top:0.25rem;display:block;">FundMap.ie is an independent community resource. All data is sourced from publicly available information including press releases, Crunchbase, Dealroom, and company websites. Cheque sizes are approximate ranges and may not reflect current fund activity. No investment advice is given or implied. FundMap.ie has no affiliation with any investor, fund, or company listed. Use of this site constitutes acceptance that data may be inaccurate or incomplete. Always conduct your own due diligence.</span>
+  </div>
+  <div class="footer-right">FUNDMAP.IE · DUBLIN · 2026 · FREE FOREVER</div>
+</footer>
+
+<script>
+  // Toggle card expansion
+  function toggleCard(card) {
+    const isExpanded = card.classList.contains('expanded');
+    // Close all
+    document.querySelectorAll('.investor-card.expanded').forEach(c => {
+      c.classList.remove('expanded');
+      c.querySelector('.expand-toggle').textContent = 'More ↓';
+    });
+    // Open clicked if it wasn't open
+    if (!isExpanded) {
+      card.classList.add('expanded');
+      card.querySelector('.expand-toggle').textContent = 'Less ↑';
+    }
+  }
+
+  // Filter cards
+  function filterCards(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.investor-card').forEach(card => {
+      if (filter === 'all') {
+        card.style.display = '';
+        return;
+      }
+      const stage = card.dataset.stage || '';
+      const sector = card.dataset.sector || '';
+      const match = stage.includes(filter) || sector.includes(filter);
+      card.style.display = match ? '' : 'none';
+    });
+  }
+
+  // Search
+  function searchCards(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('.investor-card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = (!q || text.includes(q)) ? '' : 'none';
+    });
+  }
+
+  // Animate stage bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.stage-bar').forEach(bar => {
+          bar.style.width = bar.style.width;
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.sidebar-card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
